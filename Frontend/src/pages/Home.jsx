@@ -859,7 +859,8 @@ const Home = () => {
 
         <div
           id="_157_346__Goals"
-          className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[277.00px] flex flex-row justify-center items-center flex-nowrap gap-14 px-5 py-[25px] rounded-[5px] left-[187.00px] top-[660.00px]"
+          className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[277.00px] flex flex-row justify-center items-center flex-nowrap gap-14 px-5 py-[25px] rounded-[5px] left-[187.00px] top-[660.00px] cursor-pointer"
+          onClick={() => navigate("/Appointment#book")}
         >
           <span
             id="I157_346_157_193__Book_an_Appointment"
@@ -884,7 +885,8 @@ const Home = () => {
 
         <div
           id="_157_363__Goals"
-          className="absolute bg-[rgba(190,210,247,1.00)] h-[50.00px] w-[277.00px] flex flex-row justify-center items-center flex-nowrap gap-14 px-5 py-[25px] rounded-[5px] left-[524.00px] top-[660.00px]"
+          className="absolute bg-[rgba(190,210,247,1.00)] h-[50.00px] w-[277.00px] flex flex-row justify-center items-center flex-nowrap gap-14 px-5 py-[25px] rounded-[5px] left-[524.00px] top-[660.00px] cursor-pointer"
+          onClick={() => navigate("/Appointment#book")}
         >
           <span
             id="I157_363_157_193__Book_an_Appointment"
@@ -909,7 +911,8 @@ const Home = () => {
 
         <div
           id="_157_380__Goals"
-          className="absolute bg-[rgba(21,158,236,1.00)] h-[50.00px] w-[277.00px] flex flex-row justify-center items-center flex-nowrap gap-14 px-5 py-[25px] rounded-[5px] left-[862.00px] top-[660.00px]"
+          className="absolute bg-[rgba(21,158,236,1.00)] h-[50.00px] w-[277.00px] flex flex-row justify-center items-center flex-nowrap gap-14 px-5 py-[25px] rounded-[5px] left-[862.00px] top-[660.00px] cursor-pointer"
+          onClick={() => navigate("/Appointment#book")}
         >
           <span
             id="I157_380_157_193__Book_an_Appointment"
@@ -986,7 +989,7 @@ const Home = () => {
           </span>
           <span
             id="I187_816_187_793__Appointment"
-            onClick={() => navigate("/Appointment")}
+            onClick={() => navigate("/Appointment#book")}
             className="flex justify-start text-left items-start h-[5.15%] w-[7.54%] absolute cursor-pointer left-[calc(100%_*_0.34)] top-[calc(100%_*_0.30)]"
           >
             <span

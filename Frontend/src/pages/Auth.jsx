@@ -16,7 +16,7 @@ export default function Auth() {
     } else {
       user = await login(form.email, form.password);
     }
-    navigate(user.role === "doctor" ? "/dashboard/doctor" : "/dashboard/user");
+    navigate("/");
   };
 
   return (

@@ -747,7 +747,7 @@ const Doctors = () => {
           </span>
           <span
             id="I191_2185_187_793__Appointment"
-            onClick={() => navigate("/Appointment")}
+            onClick={() => navigate("/Appointment#book")}
             className="flex justify-start text-left items-start h-[5.15%] w-[7.54%] absolute cursor-pointer left-[calc(100%_*_0.34)] top-[calc(100%_*_0.30)]"
           >
             <span
@@ -1806,7 +1806,7 @@ const Doctors = () => {
             />
             <div
               id="I191_2042_187_958__Button"
-              onClick={() => navigate("/Appointment")}
+              onClick={() => navigate("/Appointment#book")}
               className="absolute bg-[rgba(190,210,247,1.00)] h-[42.22%] w-[46.19%] flex flex-row justify-start items-start flex-nowrap gap-2.5 cursor-pointer px-[35px] py-[13px] rounded-[50px] left-[calc(100%_*_0.22)]"
             >
               <span

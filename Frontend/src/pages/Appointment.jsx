@@ -1,11 +1,85 @@
-import { useNavigate } from "react-router-dom";
-import React from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import ResponsiveArtboard from "../components/ResponsiveArtboard.jsx";
 import UserNavIcon from "../components/UserNavIcon.jsx";
+import api from "../lib/api";
+import { useAuth } from "../context/AuthContext.jsx";
 const Appointment = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
+
+  // Availability widget state
+  const [doctors, setDoctors] = useState([]);
+  const [doctorId, setDoctorId] = useState("");
+  const [avail, setAvail] = useState([]);
+  const [selectedSlot, setSelectedSlot] = useState(null);
+  const [loadingDoctors, setLoadingDoctors] = useState(false);
+  const [loadingSlots, setLoadingSlots] = useState(false);
+
+  const loadDoctors = async () => {
+    try {
+      setLoadingDoctors(true);
+      const { data } = await api.get("/user/doctors");
+      setDoctors(data || []);
+      if (!doctorId && data && data.length === 1) setDoctorId(data[0]._id);
+    } finally {
+      setLoadingDoctors(false);
+    }
+  };
+
+  const loadSlots = async (id) => {
+    setSelectedSlot(null);
+    if (!id) return setAvail([]);
+    try {
+      setLoadingSlots(true);
+      const { data } = await api.get(`/user/slots/${id}`);
+      setAvail(data || []);
+    } finally {
+      setLoadingSlots(false);
+    }
+  };
+
+  const book = async () => {
+    if (!selectedSlot || !doctorId) return;
+    if (!user) {
+      navigate("/auth");
+      return;
+    }
+    try {
+      await api.post("/user/book", { doctorId, start: selectedSlot.start, end: selectedSlot.end });
+      setSelectedSlot(null);
+      await loadSlots(doctorId);
+      alert("Booked successfully");
+    } catch (e) {
+      alert(e?.response?.data?.message || "Failed to book slot");
+    }
+  };
+
+  useEffect(() => {
+    loadDoctors();
+  }, []);
+
+  useEffect(() => {
+    loadSlots(doctorId);
+  }, [doctorId]);
+  
+  // If arriving via /Appointment#book, scroll to the widget with navbar offset
+  useEffect(() => {
+    if (location.hash === "#book") {
+      const el = document.getElementById("book");
+      if (el) {
+        const navbarOffsetPx = 180; // ensure it renders below both top bars
+        const y = el.getBoundingClientRect().top + window.scrollY - navbarOffsetPx;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }
+  }, [location]);
   return (
-    <>
+    <div className="pt-0">
+
+      
+
       <ResponsiveArtboard designWidth={1366} designHeight={2556}>
       <div
         id="_147_3073__Appointment"
@@ -40,6 +114,53 @@ const Appointment = () => {
             porttitor enim et.
           </span>
         </span>
+
+        {/* Real booking widget positioned below the heading */}
+        <div id="book" className="absolute left-[187.00px] top-[560.00px] w-[992.00px] z-50">
+          <div className="bg-white shadow rounded p-4 mb-6">
+            <h2 className="font-semibold mb-2 text-[#1f2b6c]">Book an Appointment</h2>
+            <div className="flex items-center gap-2">
+              <label className="text-sm text-[#1f2b6c]">Doctor</label>
+              <select className="border rounded px-2 py-1" value={doctorId} onChange={(e) => setDoctorId(e.target.value)}>
+                <option value="">Select...</option>
+                {doctors.map((d) => (
+                  <option key={d._id} value={d._id}>{d.name}</option>
+                ))}
+              </select>
+            </div>
+            {loadingDoctors && <div className="text-xs text-gray-500 mt-1">Loading doctors…</div>}
+          </div>
+
+          {doctorId && (
+            <div className="bg-white shadow rounded p-4 mb-6">
+              <h3 className="font-semibold mb-3">Available Slots</h3>
+              {loadingSlots && <div className="text-sm text-gray-500">Loading slots…</div>}
+              {!loadingSlots && avail.length === 0 && (
+                <div className="text-sm text-gray-500">No available slots for this doctor.</div>
+              )}
+              {avail.map((d, i) => (
+                <div key={i} className="mb-2">
+                  <div className="text-sm text-[#159eec] font-medium">{new Date(d.date).toDateString()}</div>
+                  <div className="grid grid-cols-3 gap-2 mt-2">
+                    {d.slots.map((s, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setSelectedSlot({ ...s, date: d.date })}
+                        className={`px-3 py-2 rounded text-sm ${selectedSlot && selectedSlot.start===s.start ? 'bg-[#159eec] text-white' : 'bg-[#bed2f7] text-[#1f2b6c]'}`}
+                      >
+                        {new Date(s.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="mt-3 flex items-center gap-3">
+                <button className="bg-[#1f2b6c] text-white rounded px-4 py-2" onClick={book} disabled={!selectedSlot}>Book Selected</button>
+                {!user && <span className="text-xs text-gray-500">You will be asked to login to confirm.</span>}
+              </div>
+            </div>
+          )}
+        </div>
 
         <div
           id="_198_1496__Rectangle_80"
@@ -1360,7 +1481,7 @@ const Appointment = () => {
         </div>
       </div>
       </ResponsiveArtboard>
-    </>
+    </div>
   );
 };
 export default Appointment;
