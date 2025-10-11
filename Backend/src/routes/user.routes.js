@@ -61,11 +61,16 @@ router.post(
     body("start").isISO8601(),
     body("end").isISO8601(),
     body("consultationType").optional().isIn(["In-person", "Virtual", "Both"]),
+    body("patientName").optional().isString().isLength({ min: 1 }).trim(),
+    body("gender").optional().isIn(["Male", "Female", "Other"]),
+    body("email").optional().isEmail(),
+    body("phone").optional().isString(),
+    body("message").optional().isString(),
   ],
   async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
-    const { doctorId, start, end, consultationType } = req.body;
+    const { doctorId, start, end, consultationType, patientName, gender, email, phone, message } = req.body;
 
     const startDate = new Date(start);
     const endDate = new Date(end);
@@ -73,7 +78,18 @@ router.post(
     const exists = await Booking.findOne({ doctor: doctorId, start: startDate, cancelled: false });
     if (exists) return res.status(409).json({ message: "Slot already booked" });
 
-    const booking = await Booking.create({ doctor: doctorId, user: req.user.id, start: startDate, end: endDate, consultationType });
+    const booking = await Booking.create({
+      doctor: doctorId,
+      user: req.user.id,
+      start: startDate,
+      end: endDate,
+      consultationType,
+      patientName,
+      gender,
+      email,
+      phone,
+      message,
+    });
 
     // Attempt to send email notifications if SMTP configured
     try {
