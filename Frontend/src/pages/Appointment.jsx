@@ -110,10 +110,10 @@ const Appointment = () => {
 
 
 
-      <ResponsiveArtboard designWidth={1366} designHeight={2556}>
+      <ResponsiveArtboard designWidth={1366} designHeight={2087}>
         <div
           id="_147_3073__Appointment"
-          className="absolute overflow-hidden bg-[rgba(252,254,254,1.00)] h-[2556.0px] w-[1366.00px]"
+          className="absolute overflow-hidden bg-[rgba(252,254,254,1.00)] h-[2087.00px] w-[1366.00px]"
         >
           <span
             id="_147_3295__Book_an_Appointment"
@@ -134,8 +134,8 @@ const Appointment = () => {
 
           {/* Functional overlays to add behavior without changing visuals */}
           {/* New: Real form + schedule section */}
-          <div id="book" className="absolute left-[187.00px] top-[560.00px] w-[1025.00px] z-[1000]">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div id="book" className="absolute left-[187.00px] top-[560.00px] w-[1025.00px] z-[10]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-8 md:gap-y-0">
               {/* Form card */}
               <div className="bg-[#1F2B6C] rounded-md shadow-lg p-6 text-white">
                 <form onSubmit={(e) => { e.preventDefault(); book(); }} className="space-y-4">
@@ -243,418 +243,10 @@ const Appointment = () => {
             </div>
           </div>
 
-          <div
-            id="_198_1498__Rectangle_34"
-            className="absolute bg-[rgba(190,210,247,1.00)] h-[50.00px] w-[491.00px] rounded-br-[5.0px] rounded-bl-[5.0px] left-[187.00px] top-[1074.00px]"
-          ></div>
-
-          <span
-            id="_198_1499__Submit"
-            className="flex justify-center text-center items-start h-[22.00px] w-[62.00px] absolute left-[401.00px] top-[1088.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(31,43,108,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-medium leading-[140.00%] uppercase"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Submit
-            </span>
-          </span>
-
-          <div
-            id="_198_1501__Rectangle_33"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[245.00px] left-[187.00px] top-[730.00px]"
-          ></div>
-
-          <span
-            id="_198_1502__Email"
-            className="flex justify-start text-left items-start h-[22.00px] w-[44.00px] absolute left-[207.00px] top-[746.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Email
-            </span>
-          </span>
-
-          <div
-            id="_198_1504__Rectangle_46"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[245.00px] rounded-tl-[5.0px] left-[187.00px] top-[679.00px]"
-          ></div>
-
-          <span
-            id="_198_1505__Name"
-            className="flex justify-start text-left items-start h-[22.00px] w-[46.00px] absolute left-[207.00px] top-[695.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Name
-            </span>
-          </span>
-
-          <div
-            id="_198_1507__Rectangle_40"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[190.00px] w-[491.00px] left-[187.00px] top-[883.00px]"
-          ></div>
-
-          <span
-            id="_198_1508__Message"
-            className="flex justify-start text-left items-start h-[22.00px] w-[67.00px] absolute left-[207.00px] top-[899.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Message
-            </span>
-          </span>
-
-          <div
-            id="_198_1510__Rectangle_35"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[245.00px] left-[433.00px] top-[730.00px]"
-          ></div>
-
-          <span
-            id="_198_1511__Phone"
-            className="flex justify-start text-left items-start h-[22.00px] w-[49.00px] absolute left-[453.00px] top-[746.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Phone
-            </span>
-          </span>
-
-          <div
-            id="_198_1513__Rectangle_48"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[245.00px] rounded-tr-[5.0px] left-[433.00px] top-[679.00px]"
-          ></div>
-
-          <span
-            id="_198_1514__Gender"
-            className="flex justify-start text-left items-start h-[22.00px] w-[57.00px] absolute left-[453.00px] top-[695.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Gender
-            </span>
-          </span>
-          <img
-            id="_198_1515__Vector"
-            src="assets/images/vector_92.svg"
-            alt="Vector"
-            className="absolute left-[642.00px] top-[701.00px]"
-          />
-
-          <div
-            id="_198_1517__Rectangle_36"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[245.00px] left-[187.00px] top-[781.00px]"
-          ></div>
-
-          <span
-            id="_198_1518__Date"
-            className="flex justify-start text-left items-start h-[22.00px] w-[37.00px] absolute left-[207.00px] top-[797.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Date
-            </span>
-          </span>
-          <img
-            id="_198_1519__Vector"
-            src="assets/images/vector_93.svg"
-            alt="Vector"
-            className="absolute left-[396.00px] top-[801.00px]"
-          />
-
-          <div
-            id="_198_1521__Rectangle_37"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[245.00px] left-[433.00px] top-[781.00px]"
-          ></div>
-
-          <span
-            id="_198_1522__Time"
-            className="flex justify-start text-left items-start h-[22.00px] w-[39.00px] absolute left-[453.00px] top-[797.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Time
-            </span>
-          </span>
-          <img
-            id="_198_1523__Vector"
-            src="assets/images/vector_94.svg"
-            alt="Vector"
-            className="absolute left-[642.00px] top-[801.00px]"
-          />
-
-          <div
-            id="_198_1525__Rectangle_38"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[245.00px] left-[187.00px] top-[832.00px]"
-          ></div>
-
-          <span
-            id="_198_1526__Doctor"
-            className="flex justify-start text-left items-start h-[22.00px] w-[53.00px] absolute left-[207.00px] top-[848.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Doctor
-            </span>
-          </span>
-          <img
-            id="_198_1527__Vector"
-            src="assets/images/vector_95.svg"
-            alt="Vector"
-            className="absolute left-[396.00px] top-[852.00px]"
-          />
-
-          <div
-            id="_198_1529__Rectangle_39"
-            className="absolute bg-[rgba(31,43,108,1.00)] h-[50.00px] w-[245.00px] left-[433.00px] top-[832.00px]"
-          ></div>
-
-          <span
-            id="_198_1530__Department"
-            className="flex justify-start text-left items-start h-[22.00px] w-[94.00px] absolute left-[453.00px] top-[848.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Department
-            </span>
-          </span>
+          
 
 
-          <img
-            id="_147_3311__Vector_8"
-            src="assets/images/vector_8_1.svg"
-            alt="Vector_8"
-            className="absolute left-[893.00px] top-[891.41px]"
-          />
-          <span
-            id="_147_3312__Saturday"
-            className="flex justify-start text-left items-start h-[25.04px] w-[78.00px] absolute left-[748.00px] top-[878.39px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[18.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Saturday
-            </span>
-          </span>
-          <span
-            id="_147_3313__09_00_AM_-_07_00_PM"
-            className="flex justify-start text-left items-start h-[22.03px] w-[165.00px] absolute left-[964.00px] top-[880.39px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              09:00 AM - 07:00 PM
-            </span>
-          </span>
-
-          <img
-            id="_147_3315__Vector_7"
-            src="assets/images/vector_7_1.svg"
-            alt="Vector_7"
-            className="absolute left-[893.00px] top-[841.33px]"
-          />
-          <span
-            id="_147_3316__Friday"
-            className="flex justify-start text-left items-start h-[25.04px] w-[53.00px] absolute left-[748.00px] top-[828.31px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[18.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Friday
-            </span>
-          </span>
-          <span
-            id="_147_3317__09_00_AM_-_07_00_PM"
-            className="flex justify-start text-left items-start h-[22.03px] w-[165.00px] absolute left-[964.00px] top-[830.31px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              09:00 AM - 07:00 PM
-            </span>
-          </span>
-
-          <img
-            id="_147_3319__Vector_6"
-            src="assets/images/vector_6_2.svg"
-            alt="Vector_6"
-            className="absolute left-[893.00px] top-[791.25px]"
-          />
-          <span
-            id="_147_3320__Thursday"
-            className="flex justify-start text-left items-start h-[25.04px] w-[80.00px] absolute left-[748.00px] top-[778.23px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[18.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Thursday
-            </span>
-          </span>
-          <span
-            id="_147_3321__09_00_AM_-_07_00_PM"
-            className="flex justify-start text-left items-start h-[22.03px] w-[165.00px] absolute left-[964.00px] top-[780.23px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              09:00 AM - 07:00 PM
-            </span>
-          </span>
-
-          <img
-            id="_147_3323__Vector_5"
-            src="assets/images/vector_5_1.svg"
-            alt="Vector_5"
-            className="absolute left-[893.00px] top-[741.17px]"
-          />
-          <span
-            id="_147_3324__Wednesday"
-            className="flex justify-start text-left items-start h-[25.04px] w-[100.00px] absolute left-[748.00px] top-[728.15px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[18.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Wednesday
-            </span>
-          </span>
-          <span
-            id="_147_3325__09_00_AM_-_07_00_PM"
-            className="flex justify-start text-left items-start h-[22.03px] w-[165.00px] absolute left-[964.00px] top-[730.16px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              09:00 AM - 07:00 PM
-            </span>
-          </span>
-
-          <img
-            id="_147_3327__Vector_4"
-            src="assets/images/vector_4_1.svg"
-            alt="Vector_4"
-            className="absolute left-[893.00px] top-[691.10px]"
-          />
-          <span
-            id="_147_3328__Tuesday"
-            className="flex justify-start text-left items-start h-[25.04px] w-[71.00px] absolute left-[748.00px] top-[678.08px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[18.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Tuesday
-            </span>
-          </span>
-          <span
-            id="_147_3329__09_00_AM_-_07_00_PM"
-            className="flex justify-start text-left items-start h-[22.03px] w-[165.00px] absolute left-[964.00px] top-[680.08px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              09:00 AM - 07:00 PM
-            </span>
-          </span>
-
-          <img
-            id="_147_3331__Vector_3"
-            src="assets/images/vector_3_1.svg"
-            alt="Vector_3"
-            className="absolute left-[893.00px] top-[641.02px]"
-          />
-          <span
-            id="_147_3332__Monday"
-            className="flex justify-start text-left items-start h-[25.04px] w-[68.00px] absolute left-[748.00px] top-[628.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[18.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              Monday
-            </span>
-          </span>
-          <span
-            id="_147_3333__09_00_AM_-_07_00_PM"
-            className="flex justify-start text-left items-start h-[22.03px] w-[165.00px] absolute left-[964.00px] top-[630.00px]"
-          >
-            <span
-              className="whitespace-nowrap bg-[rgba(252,254,254,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-              style={{
-                fontFamily: "Work Sans",
-              }}
-            >
-              09:00 AM - 07:00 PM
-            </span>
-          </span>
+          
 
           <div
             id="_198_1569__SubHead"
@@ -723,22 +315,11 @@ const Appointment = () => {
             </span>
           </div>
 
-          <div
-            id="_198_1638__Mapview"
-            className="absolute h-[450.00px] w-[992.00px] left-[187.00px] top-[1188.00px]"
-          >
-            <div
-              id="I198_1638_198_1584__Map"
-              className="absolute h-[100.00%] w-[100.00%] rounded-[5px]"
-              style={{
-                background: "url(assets/images/null) 100% / cover no-repeat",
-              }}
-            ></div>
-          </div>
+          
 
           <div
             id="_198_1641__Contacts_section"
-            className="absolute h-[363.00px] w-[992.00px] left-[187.00px] top-[1702.00px]"
+            className="absolute h-[363.00px] w-[992.00px] left-[187.00px] top-[1220.00px] z-[20]"
           >
             <span
               id="I198_1641_187_848__Contact"
@@ -976,7 +557,7 @@ const Appointment = () => {
 
           <div
             id="_198_1686__Footer"
-            className="absolute h-[427.00px] w-[1366.00px] left-[0.00px] top-[2129.00px]"
+            className="absolute h-[427.00px] w-[1366.00px] left-[0.00px] top-[1660.00px]"
           >
             <div
               id="I198_1686_187_786__Rectangle_32"

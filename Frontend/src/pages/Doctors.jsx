@@ -1,7 +1,24 @@
 import { useNavigate } from "react-router-dom";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import api from "../lib/api";
 const Doctors = () => {
   const navigate = useNavigate();
+  const [doctors, setDoctors] = useState([]);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const { data } = await api.get("/user/doctors");
+        if (mounted) setDoctors(Array.isArray(data) ? data : []);
+      } catch {
+        if (mounted) setDoctors([]);
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
   return (
     <>
       <div
@@ -75,101 +92,29 @@ const Doctors = () => {
           </span>
         </div>
 
-        <div
-          id="_191_2072__Doctors_Card"
-          className="absolute h-[538.00px] w-[317.00px] flex flex-col justify-start items-start flex-nowrap left-[187.00px] top-[474.00px]"
-        >
-          <div
-            id="I191_2072_183_374__Rectangle_20"
-            className="relative h-[350.00px] w-[317.00px] rounded-t-[5.0px]"
-            style={{
-              background: "url(assets/images/null) 100% / cover no-repeat",
-            }}
-          ></div>
-
-          <div
-            id="I191_2072_183_367__Group_57"
-            className="relative h-[142.00px] w-[317.00px]"
-          >
-            <div
-              id="I191_2072_183_368__Rectangle_4"
-              className="absolute bg-[rgba(190,210,247,1.00)] h-[142.00px] w-[317.00px] left-[0.00px] top-[0.00px]"
-            ></div>
-
-            <span
-              id="I191_2072_183_369__Doctor_s_Name"
-              className="flex justify-start text-left items-start h-[25.00px] w-[131.00px] absolute left-[93.00px] top-[24.00px]"
-            >
-              <span
-                className="whitespace-nowrap bg-[rgba(31,43,108,1.00)] bg-clip-text text-transparent not-italic text-[18.0px] font-normal leading-[140.00%]"
-                style={{
-                  fontFamily: "Work Sans",
-                }}
-              >
-                Doctor’s Name
-              </span>
-            </span>
-            <span
-              id="I191_2072_183_370__Neurology"
-              className="flex justify-start text-left items-start h-[21.00px] w-[135.00px] absolute left-[91.00px] top-[57.00px]"
-            >
-              <span
-                className="whitespace-nowrap bg-[rgba(31,43,108,1.00)] bg-clip-text text-transparent not-italic text-[18.0px] font-bold tracking-[2px] uppercase"
-                style={{
-                  fontFamily: "Work Sans",
-                }}
-              >
-                Neurology
-              </span>
-            </span>
-            <img
-              id="I191_2072_183_371__Vector"
-              src="assets/images/vector_57.svg"
-              alt="Vector"
-              className="absolute left-[calc(100%_*_0.32)] top-[calc(100%_*_0.66)]"
-            />
-            <img
-              id="I191_2072_183_372__Vector"
-              src="assets/images/vector_58.svg"
-              alt="Vector"
-              className="absolute left-[calc(100%_*_0.46)] top-[calc(100%_*_0.66)]"
-            />
-            <img
-              id="I191_2072_183_373__Vector"
-              src="assets/images/vector_59.svg"
-              alt="Vector"
-              className="absolute left-[calc(100%_*_0.60)] top-[calc(100%_*_0.66)]"
-            />
-          </div>
-
-          <div
-            id="I191_2072_183_364__Group_56"
-            className="relative h-[46.00px] w-[317.00px]"
-          >
-            <div
-              id="I191_2072_183_365__Rectangle_34"
-              className="absolute bg-[rgba(31,43,108,1.00)] h-[46.00px] w-[317.00px] rounded-br-[5.0px] rounded-bl-[5.0px] left-[0.00px] top-[0.00px]"
-            ></div>
-
-            <span
-              id="I191_2072_183_366__View_Profile"
-              className="flex justify-center text-center items-start h-[22.00px] w-[93.00px] absolute left-[112.00px] top-[12.00px]"
-            >
-              <span
-                className="whitespace-nowrap bg-[rgba(190,210,247,1.00)] bg-clip-text text-transparent not-italic text-[16.0px] font-normal leading-[140.00%]"
-                style={{
-                  fontFamily: "Work Sans",
-                }}
-              >
-                View Profile
-              </span>
-            </span>
+        <div id="doctorsGrid" className="absolute left-[187.00px] top-[474.00px] w-[992.00px] min-h-[1090px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {doctors.map((d) => (
+              <div key={d._id} className="rounded-[5px] overflow-hidden shadow-lg flex flex-col bg-white">
+                <div className="h-[350px] w-full" style={{ background: "url(assets/images/null) 100% / cover no-repeat" }}></div>
+                <div className="bg-[rgba(190,210,247,1.00)] p-4">
+                  <div className="text-[rgba(31,43,108,1.00)] text-lg">{d.name || "Doctor"}</div>
+                  <div className="text-[rgba(31,43,108,1.00)] uppercase tracking-[2px] font-bold text-sm">{d.consultationType || "Doctor"}</div>
+                </div>
+                <button onClick={() => navigate("/Appointment#book")} className="bg-[rgba(31,43,108,1.00)] text-[rgba(190,210,247,1.00)] h-[46px]">
+                  View Profile
+                </button>
+              </div>
+            ))}
+            {!doctors.length && (
+              <div className="col-span-full text-center text-[#1F2B6C] opacity-70">No doctors available.</div>
+            )}
           </div>
         </div>
 
         <div
           id="_191_2073__Doctors_Card"
-          className="absolute h-[538.00px] w-[317.00px] flex flex-col justify-start items-start flex-nowrap left-[524.00px] top-[474.00px]"
+          className="hidden"
         >
           <div
             id="I191_2073_183_374__Rectangle_20"
@@ -261,7 +206,7 @@ const Doctors = () => {
 
         <div
           id="_191_2074__Doctors_Card"
-          className="absolute h-[538.00px] w-[317.00px] flex flex-col justify-start items-start flex-nowrap left-[862.00px] top-[474.00px]"
+          className="hidden"
         >
           <div
             id="I191_2074_183_374__Rectangle_20"
@@ -353,7 +298,7 @@ const Doctors = () => {
 
         <div
           id="_191_2109__Doctors_Card"
-          className="absolute h-[538.00px] w-[317.00px] flex flex-col justify-start items-start flex-nowrap left-[187.00px] top-[1032.00px]"
+          className="hidden"
         >
           <div
             id="I191_2109_183_374__Rectangle_20"
@@ -445,7 +390,7 @@ const Doctors = () => {
 
         <div
           id="_191_2110__Doctors_Card"
-          className="absolute h-[538.00px] w-[317.00px] flex flex-col justify-start items-start flex-nowrap left-[524.00px] top-[1032.00px]"
+          className="hidden"
         >
           <div
             id="I191_2110_183_374__Rectangle_20"
@@ -537,7 +482,7 @@ const Doctors = () => {
 
         <div
           id="_191_2111__Doctors_Card"
-          className="absolute h-[538.00px] w-[317.00px] flex flex-col justify-start items-start flex-nowrap left-[862.00px] top-[1032.00px]"
+          className="hidden"
         >
           <div
             id="I191_2111_183_374__Rectangle_20"
